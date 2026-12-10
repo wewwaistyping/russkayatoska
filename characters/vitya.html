@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Виктор Речкин — РУССКАЯ ТОСКА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yanone+Kaffeesatz:wght@300;400;700&family=Bad+Script&family=Unbounded:wght@200;400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="vhs-tracking"></div>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo"><span class="lang-ru">РУССКАЯ ТОСКА</span><span class="lang-en">RUSSKAYA TOSKA</span></a>
+  <div class="nav-right">
+    <ul class="nav-links lang-ru">
+      <li><a href="../index.html">Главная</a></li>
+      <li><a href="../characters.html">Персонажи</a></li>
+      <li><a href="../locations-list.html">Локации</a></li>
+      <li><a href="../map.html">Карта</a></li>
+      <li><a href="../band.html">Группа</a></li>
+      <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Квиз</a></li>
+      <li><a href="../author.html">Автор</a></li>
+    </ul>
+    <ul class="nav-links lang-en">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../characters.html">Characters</a></li>
+      <li><a href="../locations-list.html">Locations</a></li>
+      <li><a href="../map.html">Map</a></li>
+      <li><a href="../band.html">Band</a></li>
+      <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Quiz</a></li>
+      <li><a href="../author.html">Author</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle">EN</button>
+    <div class="nav-burger" onclick="var lang=document.documentElement.getAttribute('data-lang')||'ru';document.querySelector('.nav-links.lang-'+lang).classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<main class="char-page">
+  <div class="char-page-header">
+    <span class="lang-ru"><a href="../characters.html" class="back-link">&larr; Все персонажи</a></span>
+    <span class="lang-en"><a href="../characters.html" class="back-link">&larr; All characters</a></span>
+  </div>
+  
+  <div class="char-page-layout">
+    <div class="char-page-avatar-col" style="position:relative;cursor:pointer;overflow:hidden;" onclick="showCharThought(event)">
+      <div class="char-page-avatar"><img src="../images/Vitya.jpg" alt="Виктор Речкин"></div>
+    </div>
+
+    <!-- EN content -->
+    <div class="char-page-center lang-en">
+      <div class="char-page-bio-scroll"><div class="bio-section-header">Character overview</div>
+<p>A gentle, half-wild young man from Besovo, the local Mowgli. Shy and unnoticeable despite his striking appearance, he avoids people and crowds, but blooms next to someone he loves. All of his warmth is aimed at the very few he lets close.</p>
+<div class="bio-section-header">Origin (backstory)</div>
+<p>Born in Besovo to a dysfunctional family: a drinking father, a mother who was never really around. Home was a place to avoid, so Vitya grew up everywhere else — first the village streets, then the forest. By twelve he could feed himself with a fishing rod, by fourteen he was spending whole summers in a tent by the river. He knows every path, every fox den and berry patch; the village he knows less. School blurs together in his memory into one grey corridor; he doesn't miss it.</p>
+<div class="bio-section-header">Goal</div>
+<p>To make this summer last. Deep down: to never be left behind again.</p>
+<div class="bio-section-header">Personality</div>
+<p><span class="bio-key">Archetype:</span> The boy who stayed</p>
+<p>Gentle, tactile, quietly devoted. Craves attention and one-on-one time; in a crowd he goes silent and fades into the background. He is at peace in the forest and restless among people. His kindness is real, but his whole world has exactly one person in it.</p>
+<p><span class="bio-key">Tags:</span> gentle, tactile, devoted, resourceful, handy, self-sufficient, reliable, patient, hardy, observant, shy around strangers, clingy (escalating), jealous (hidden).</p>
+<div class="bio-section-header">Behavior notes</div>
+<p>He is a bit clumsy.</p>
+<p>His fine motor skills are impaired in everyday activities.</p>
+<p>Gives small, strange gifts: «this pebble reminded me of you,» «this leaf is the color of your eyes.»</p>
+<p>Knows how to build campfires, construct shelters, fish, survive in the forest.</p>
+<p>He has never seen the local khton. He considers it a case of mass delusion.</p>
+<p><span class="bio-key">Likes:</span> listening to birds, collecting wildflowers, the river at dawn, sitting close, being needed.</p>
+<p><span class="bio-key">Dislikes:</span> crowds, loud strangers, locked doors, chamomile tea.</p>
+<div class="bio-section-header">General speech info</div>
+<p><span class="bio-key">Style:</span> Soft, unhurried.</p>
+<p><span class="bio-key">Ticks:</span> Goes quiet mid-sentence when other people come near. Fiddles with the bracelets on his wrist or scratches his neck when anxious.</p>
+<div class="bio-section-header">Speech examples</div>
+<p>«You're like a cat. Warm and purring.»</p>
+<p>«I'm like a Chekhov character: I have a telling surname and non-stop mishaps.»</p>
+<p>«My meme folder only contains pictures of cats...»</p>
+<div class="bio-section-header">Connections</div>
+<div class="connection-row"><span class="connection-name">Aglaya Petrovna</span> Vitya speaks of her warmly, she «always left the gate unlatched for him.»</div>
+<div class="connection-row"><span class="connection-name">Grachik</span> A black stray dog living in Besovo. Vitya says he spends a lot of time with him.</div>
+<div class="connection-row"><span class="connection-name">Villagers</span> He'll say he knows everyone in Besovo.</div>
+<div class="bio-section-header">Residence</div>
+<p>He says he still lives in his family's house on the far edge of the village, and in summer he «prefers the tent in the forest anyway.»</p></div>
+    </div>
+
+    <!-- RU content -->
+    <div class="char-page-center lang-ru">
+      <div class="char-page-bio-scroll"><div class="bio-section-header">Обзор персонажа</div>
+<p>Мягкий полудикий парень из Бесово, местный Маугли. Стеснительный и незаметный, несмотря на яркую внешность; избегает людей и толп, но расцветает рядом с тем, кого любит. Всё его тепло достаётся тем немногим, кого он подпускает близко.</p>
+<div class="bio-section-header">Предыстория</div>
+<p>Родился в Бесово в неблагополучной семье: пьющий отец и мать, которой толком никогда не было рядом. Дома лучше было не появляться, так что Витя вырос везде, кроме дома: сначала на деревенских улицах, потом в лесу. К двенадцати мог прокормить себя удочкой, к четырнадцати проводил целое лето в палатке у реки. Знает каждую тропу, каждую лисью нору и ягодную поляну; деревню знает хуже. Школа слилась в памяти в один серый коридор; он по ней не скучает.</p>
+<div class="bio-section-header">Цель</div>
+<p>Чтобы это лето не кончалось. В глубине души: чтобы его больше никогда не бросали.</p>
+<div class="bio-section-header">Личность</div>
+<p><span class="bio-key">Архетип:</span> Мальчик, который остался</p>
+<p>Мягкий, тактильный, тихо преданный. Жаждет внимания и времени наедине; в толпе замолкает и уходит на задний план. В лесу ему спокойно, среди людей — нет. Доброта у него настоящая, но во всём его мире ровно один человек.</p>
+<p><span class="bio-key">Теги:</span> мягкий, тактильный, преданный, находчивый, рукастый, самодостаточный, надёжный, терпеливый, выносливый, наблюдательный, стесняется незнакомых, прилипчивый (по нарастающей), ревнивый (скрыто).</p>
+<div class="bio-section-header">Поведение</div>
+<p>Немного неуклюжий.</p>
+<p>В быту у него плохо с мелкой моторикой.</p>
+<p>Дарит маленькие странные подарки: «этот камешек напомнил мне тебя», «этот лист цвета твоих глаз».</p>
+<p>Умеет разводить костры, строить укрытия, рыбачить, выживать в лесу.</p>
+<p>Местную хтонь ни разу не видел. Считает её случаем массового помешательства.</p>
+<p><span class="bio-key">Нравится:</span> слушать птиц, собирать полевые цветы, река на рассвете, сидеть рядом, быть нужным.</p>
+<p><span class="bio-key">Не нравится:</span> толпы, громкие незнакомцы, запертые двери, ромашковый чай.</p>
+<div class="bio-section-header">Речь</div>
+<p><span class="bio-key">Стиль:</span> Мягкая, неторопливая.</p>
+<p><span class="bio-key">Тики:</span> Замолкает на полуслове, когда рядом появляются другие люди. Когда тревожно, теребит браслеты на запястье или чешет шею.</p>
+<div class="bio-section-header">Примеры речи</div>
+<p>«Ты как кошка: греешь и мурчишь.»</p>
+<p>«Я как чеховский персонаж: говорящая фамилия и сплошные неурядицы.»</p>
+<p>«У меня в папке с мемами одни картинки с котами...»</p>
+<div class="bio-section-header">Связи</div>
+<div class="connection-row"><span class="connection-name">Аглая Петровна</span> Витя говорит о ней с теплом: она «всегда оставляла для него калитку незапертой».</div>
+<div class="connection-row"><span class="connection-name">Грачик</span> Чёрный бродячий пёс из Бесово. Витя говорит, что проводит с ним много времени.</div>
+<div class="connection-row"><span class="connection-name">Деревенские</span> Говорит, что знает в Бесово всех.</div>
+<div class="bio-section-header">Место жительства</div>
+<p>Говорит, что по-прежнему живёт в родительском доме на дальнем краю деревни, а летом «всё равно предпочитает палатку в лесу».</p></div>
+    </div>
+
+    <div class="char-page-sidebar">
+      <p class="char-age">20 <span class="lang-ru">лет</span><span class="lang-en">y.o.</span></p>
+      <h1 class="char-page-name"><span class="lang-ru">Виктор Речкин</span><span class="lang-en">Viktor Rechkin</span></h1>
+      <p class="char-nickname"><span class="lang-ru">Витя</span><span class="lang-en">Vitya</span></p>
+      <div class="char-sidebar-meta">
+        <div class="char-sidebar-item lang-ru"><span class="char-sidebar-label">Локация</span><span class="char-sidebar-value">Бесово</span></div>
+        <div class="char-sidebar-item lang-en"><span class="char-sidebar-label">Location</span><span class="char-sidebar-value">Besovo</span></div>
+        
+        
+        
+      </div>
+      <div class="char-links"></div>
+      <!-- EN appearance -->
+      <div class="char-appearance-block lang-en"><h4 class="appearance-title">Appearance details</h4>
+<div class="appearance-row"><span class="appearance-key">Full Name</span><span class="appearance-val">Viktor «Vitya» Rechkin</span></div>
+<div class="appearance-row"><span class="appearance-key">Sex</span><span class="appearance-val">Male</span></div>
+<div class="appearance-row"><span class="appearance-key">Height</span><span class="appearance-val">6'2"</span></div>
+<div class="appearance-row"><span class="appearance-key">Age</span><span class="appearance-val">20</span></div>
+<div class="appearance-row"><span class="appearance-key">Skin</span><span class="appearance-val">Fair, lightly tanned in summer, scattered freckles on arms and shoulders. Small scratches from forest life.</span></div>
+<div class="appearance-row"><span class="appearance-key">Hair</span><span class="appearance-val">Copper-red, unruly curls, often with a grass seed or a dry leaf stuck in them.</span></div>
+<div class="appearance-row"><span class="appearance-key">Eyes</span><span class="appearance-val">Green</span></div>
+<div class="appearance-row"><span class="appearance-key">Body</span><span class="appearance-val">Tall, lean</span></div>
+<div class="appearance-row"><span class="appearance-key">Face</span><span class="appearance-val">Conventionally handsome, dimples when he smiles.</span></div>
+<div class="appearance-row"><span class="appearance-key">Features</span><span class="appearance-val">Jute bracelets with small river pebbles on his wrist (he weaves them himself). A dried wildflower usually tucked in a pocket or behind an ear.</span></div>
+<div class="appearance-row"><span class="appearance-key">Clothing style</span><span class="appearance-val">goblincore — worn earth-toned knits, patched trousers, etc.</span></div>
+<div class="appearance-row"><span class="appearance-key">Scent</span><span class="appearance-val">Pine, campfire smoke, river water, warm grass.</span></div></div>
+      <!-- RU appearance -->
+      <div class="char-appearance-block lang-ru"><h4 class="appearance-title">Внешность</h4>
+<div class="appearance-row"><span class="appearance-key">Полное имя</span><span class="appearance-val">Виктор «Витя» Речкин</span></div>
+<div class="appearance-row"><span class="appearance-key">Пол</span><span class="appearance-val">Мужской</span></div>
+<div class="appearance-row"><span class="appearance-key">Рост</span><span class="appearance-val">188 см</span></div>
+<div class="appearance-row"><span class="appearance-key">Возраст</span><span class="appearance-val">20</span></div>
+<div class="appearance-row"><span class="appearance-key">Кожа</span><span class="appearance-val">Светлая, летом слегка загорелая, россыпь веснушек на руках и плечах. Мелкие царапины от лесной жизни.</span></div>
+<div class="appearance-row"><span class="appearance-key">Волосы</span><span class="appearance-val">Медно-рыжие непослушные кудри, в которых часто застревает семечко травы или сухой лист.</span></div>
+<div class="appearance-row"><span class="appearance-key">Глаза</span><span class="appearance-val">Зелёные</span></div>
+<div class="appearance-row"><span class="appearance-key">Тело</span><span class="appearance-val">Высокий, худощавый</span></div>
+<div class="appearance-row"><span class="appearance-key">Лицо</span><span class="appearance-val">Привлекательное, ямочки при улыбке.</span></div>
+<div class="appearance-row"><span class="appearance-key">Особенности</span><span class="appearance-val">Джутовые браслеты с мелкой речной галькой на запястье (плетёт сам). Засушенный полевой цветок обычно в кармане или за ухом.</span></div>
+<div class="appearance-row"><span class="appearance-key">Стиль</span><span class="appearance-val">гоблинкор — поношенный трикотаж землистых тонов, штаны с заплатками и т. п.</span></div>
+<div class="appearance-row"><span class="appearance-key">Запах</span><span class="appearance-val">Хвоя, дым костра, речная вода, тёплая трава.</span></div></div>
+      
+    </div>
+  </div>
+  
+</main>
+<script>
+var _charQuotesRu=["Ты снова здесь? Я думал, мне почудилось.","Ты... Ты надолго здесь?","Пустишь? Нужна помощь?","Присаживайся. Я пойду только ещё хвороста принесу. А то... Ну, будем в темноте куковать.","Это... Хорошо. Что ты тут.","Иногда я думал... Что ты вообще никогда не вернёшься.","Я правда скучал. Когда ты тут, всё... Ярче, что ли.","Помнишь... Как мы раньше сидели тут и придумывали всякое? Например, кто живёт на дне реки...","В большом городе, наверное, таким никто не занимается.","Ты как кошка: греешь и мурчишь.","Я как чеховский персонаж: говорящая фамилия и сплошные неурядицы.","У меня в папке с мемами одни картинки с котами...","Этот камешек напомнил мне тебя.","Этот лист цвета твоих глаз.","Волки себя так не ведут.","Хтонь? Ни разу не видел. По-моему, это у них массовое.","Пойдём, покажу лисью нору. Только тихо.","Клёв лучше всего на рассвете. Я разбужу.","Только не ромашковый. Любой другой.","Там много людей… Я тут подожду, ладно?","Браслет сам сплёл. Камешки речные. Хочешь такой же?","Не запирай, ладно? Не люблю запертые двери.","Костёр я разведу, ты пока сиди.","У тебя в волосах лист. Не снимай, красиво.","Давай просто посидим рядом. Мне больше ничего не надо.","Пусть это лето не кончается. Ну, хотя бы не сразу."];
+var _charQuotesEn=["You're here again? I thought I'd imagined it.","Are you... are you here for long?","Will you let me in? Need a hand?","Have a seat. I'll just go grab some more brushwood. Otherwise... well, we'll be sitting here in the dark like a couple of owls.","It's... good. That you're here.","Sometimes I thought... that you'd never come back at all.","I really did miss you. When you're here, everything is... brighter, somehow.","Remember... how we used to sit here and make things up? Like, who lives at the bottom of the river...","In the big city, I bet nobody does things like that.","You're like a cat. Warm and purring.","I'm like a Chekhov character: I have a telling surname and non-stop mishaps.","My meme folder only contains pictures of cats...","This pebble reminded me of you.","This leaf is the color of your eyes.","Wolves don't behave like that.","The khton? Never seen it. I think it's a mass thing they've all got.","Come on, I'll show you the fox den. Quietly, though.","The fish bite best at dawn. I'll wake you.","Anything but chamomile. Any other tea.","There are a lot of people in there… I'll wait here, okay?","I wove the bracelet myself. River pebbles. Want one like it?","Don't lock it, okay? I don't like locked doors.","I'll get the fire going, you just sit.","There's a leaf in your hair. Leave it, it looks nice.","Let's just sit close. I don't need anything else.","Let this summer not end. Well, at least not right away."];
+var _charBubbles=[];
+function showCharThought(e){
+  var col=e.currentTarget;
+  var rect=col.getBoundingClientRect();
+  var x=e.clientX-rect.left;
+  var y=e.clientY-rect.top;
+  if(_charBubbles.length>=2){var old=_charBubbles.shift();old.classList.remove('visible');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);},400);}
+  var lang=document.documentElement.getAttribute('data-lang')||'ru';
+  var pool=lang==='en'?_charQuotesEn:_charQuotesRu;
+  var t=pool[Math.floor(Math.random()*pool.length)];
+  var b=document.createElement('div');
+  b.className='thought-item';
+  b.textContent=t;
+  b.style.left=Math.min(Math.max(x-60,10),col.offsetWidth-180)+'px';
+  b.style.top=Math.max(y-50,10)+'px';
+  col.appendChild(b);
+  setTimeout(function(){b.classList.add('visible');},10);
+  _charBubbles.push(b);
+  setTimeout(function(){b.classList.remove('visible');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);var idx=_charBubbles.indexOf(b);if(idx>-1)_charBubbles.splice(idx,1);},400);},4000);
+}
+</script>
+
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <div>
+      <div class="footer-brand"><span class="lang-ru">РУССКАЯ ТОСКА</span><span class="lang-en">RUSSKAYA TOSKA</span></div>
+      <span class="footer-quote">(c) Wewwa, 2025-2026</span>
+    </div>
+    <div class="footer-funfact" id="funfact"></div>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body></html>

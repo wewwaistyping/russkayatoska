@@ -1,0 +1,51 @@
+/* Переключатель квизов: одна строка над любым из трёх. Живёт поверх style.css сайта. */
+.qzt {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 26px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 30px;
+}
+.qzt a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 10px 0 8px;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+.qzt a i {
+    font-family: var(--font-pixel);
+    font-style: normal;
+    font-size: 8px;
+    letter-spacing: 0;
+    color: var(--gray);
+    transition: color 0.2s;
+}
+.qzt a[aria-current] { color: var(--acid-green); border-color: var(--acid-green); }
+.qzt a[aria-current] i { color: var(--acid-green); }
+.qzt a:focus-visible { outline: 2px solid var(--acid-green); outline-offset: 3px; }
+@media (hover: hover) {
+    .qzt a:not([aria-current]):hover { color: var(--white); border-color: var(--gray); }
+}
+.qzt .qzt-short { display: none; }
+/* строка заняла часть верхнего отступа квиза: возвращаем высоту экрана */
+/* пока идут вопросы, строка убрана: место нужно ответам (особенно на телефоне) */
+.qzt.is-mid { display: none; }
+.qzt:not(.is-mid) + .qz { padding-top: 24px; min-height: calc(100vh - 140px); min-height: calc(100dvh - 140px); }
+
+@media (max-width: 768px) {
+    .qzt { padding: 12px 16px 0; gap: 0 20px; flex-wrap: nowrap; justify-content: space-between; }
+    .qzt a { font-size: 10px; letter-spacing: 1px; gap: 6px; padding: 14px 0 10px; white-space: nowrap; }
+    .qzt .qzt-full { display: none; }
+    .qzt .qzt-short { display: inline; }
+    .qzt:not(.is-mid) + .qz { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .qzt a, .qzt a i { transition: none; } }

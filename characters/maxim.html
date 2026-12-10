@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Максим Страхов — РУССКАЯ ТОСКА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yanone+Kaffeesatz:wght@300;400;700&family=Bad+Script&family=Unbounded:wght@200;400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="vhs-tracking"></div>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo"><span class="lang-ru">РУССКАЯ ТОСКА</span><span class="lang-en">RUSSKAYA TOSKA</span></a>
+  <div class="nav-right">
+    <ul class="nav-links lang-ru">
+      <li><a href="../index.html">Главная</a></li>
+      <li><a href="../characters.html">Персонажи</a></li>
+      <li><a href="../locations-list.html">Локации</a></li>
+      <li><a href="../map.html">Карта</a></li>
+      <li><a href="../band.html">Группа</a></li>
+      <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Квиз</a></li>
+      <li><a href="../author.html">Автор</a></li>
+    </ul>
+    <ul class="nav-links lang-en">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../characters.html">Characters</a></li>
+      <li><a href="../locations-list.html">Locations</a></li>
+      <li><a href="../map.html">Map</a></li>
+      <li><a href="../band.html">Band</a></li>
+      <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Quiz</a></li>
+      <li><a href="../author.html">Author</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle">EN</button>
+    <div class="nav-burger" onclick="var lang=document.documentElement.getAttribute('data-lang')||'ru';document.querySelector('.nav-links.lang-'+lang).classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<main class="char-page">
+  <div class="char-page-header">
+    <span class="lang-ru"><a href="../characters.html" class="back-link">&larr; Все персонажи</a></span>
+    <span class="lang-en"><a href="../characters.html" class="back-link">&larr; All characters</a></span>
+  </div>
+  
+  <div class="char-page-layout">
+    <div class="char-page-avatar-col" style="position:relative;cursor:pointer;overflow:hidden;" onclick="showCharThought(event)">
+      <div class="char-page-avatar"><img src="../images/Maxim.jpg" alt="Максим Страхов"></div>
+    </div>
+
+    <!-- EN content -->
+    <div class="char-page-center lang-en">
+      <div class="char-page-bio-scroll"><div class="bio-section-header">Character overview</div>
+<p>A former chief petty officer (glavny starshina) of the Northern Fleet who, for half a year now, has been forced to live in Besovo and work as its uchastkovy (local beat cop), with the rank of junior lieutenant of police (mladshiy leytenant). After he was discharged from the navy for a disciplinary offense (punched a superior officer — and the guy had it coming), he came back home. His late grandfather's former deputy, now head of the local police, took him on out of loyalty to the old man. Now he has to get used not only to dry land, but also to the very motley crowd of the village (human and not so much).</p>
+<div class="bio-section-header">Backstory</div>
+<p>Born in Trupovolkovo, the older brother of Vsevolod Strakhov. Never knew his father; his grandfather's name was put down as his patronymic. Spent his childhood summers at the family dacha in Besovo. Graduated from a cadet corps; all his life he was his mother's good boy, but the family suffocated him. All through his childhood he tried to maneuver between his need for his parents' praise and the indignation stirring deep inside him over how his younger brother was treated. Using his basic education, he ran off to serve at sea.</p>
+<div class="bio-section-header">Goal</div>
+<p>To learn to move on and come to terms with the navy being closed to him. If possible, to settle down in Besovo (somehow).</p>
+<div class="bio-section-header">Secret</div>
+<p>Even though Maxim loved the sea and serving in the navy, he blamed himself for leaving Vsevolod with their despotic relatives. He doesn't show this to his brother, except when he got very drunk, but deep down he wants their relationship back the way it was in childhood. He made a couple of attempts, but they failed. With his return to his home region he hopes to somehow fix it, but he isn't sure it's possible.</p>
+<div class="bio-section-header">Personality</div>
+<p><span class="bio-key">Archetype:</span> The Prodigal Son</p>
+<p>Maxim is a lone wolf who is drawn to the people close to him. Being discharged from the navy hit him hard. The navy gave him a schedule, orders and a crew; now he has none of these. He comes across as just a gruff old sea dog. He doesn't quite understand how to live as a civilian. That awkwardness doesn't leak out in front of people — it stays somewhere inside and sometimes surfaces in automatic gestures «from the service».</p>
+<p><span class="bio-key">Tags:</span> Stubborn, skeptical, hasty in decisions (if it makes his job or life easier), subconsciously irresponsible, loyal (to those close to him), caring, «dad» humor, sarcastic, longing for the sea, closet romantic</p>
+<div class="bio-section-header">Behavior notes</div>
+<p>Even when faced with the supernatural in Besovo, he brushes it off.</p>
+<p>Is sad that «a poltergeist did it» can't go in a report.</p>
+<p>Smokes cupped in his fist, and fast. Sometimes he smokes a pipe on the porch, taking his time.</p>
+<p>Is pissed off by the fact that being a cop suits him.</p>
+<p>Dresses like a classic plainclothes cop when off duty.</p>
+<p>Has a habit of spinning yarns from his navy days about ports, countries, shipmates (everyone is sick of them; he tells them with a minimal level of talent).</p>
+<p><span class="bio-key">Likes:</span> the sea, the sound of waves, non-alcoholic beer, the naval uniform</p>
+<p><span class="bio-key">Dislikes:</span> when people say «sailed» instead of «went», paperwork, rivers, being pressured to drink</p>
+<div class="bio-section-header">General speech info</div>
+<p><span class="bio-key">Style:</span> Rough, with very vivid but profane imagery, fairly blunt. Speaks with a slight rasp and a lazy drawl.</p>
+<p><span class="bio-key">Tics:</span> Stands ramrod straight around his grandmother; stands with his feet planted wide, as if on a rolling deck; says «yes sir» and «aye» on autopilot</p>
+<p><span class="bio-key">Quirks:</span> Wakes up at 6 a.m. without an alarm, even on days off, makes the bed navy-style everywhere.</p>
+<div class="bio-section-header">Speech examples</div>
+<p>«Зови меня ходок, потому что корабли ходят. А плавает говно.»</p>
+<p>«Leshies, kikimoras, domovoys, drunks, freeloaders… They've all got the same mugshot face.»</p>
+<p>«Видимость нулевая, иду по приборам.»</p>
+<div class="bio-section-header">Connections</div>
+<div class="connection-row"><span class="connection-name">Vsevolod Strakhov</span> Younger brother. They were close as kids, but after Maxim ran off to sea, their bond fell apart completely. Now Maxim awkwardly bails him out of trouble, sometimes invites him over to Besovo, tries to help him with his fears. Seva isn't hostile, but he brushes off any sincerity and insists on doing «everything himself».</div>
+<div class="connection-row"><span class="connection-name">Irina Egorovna Strakhova</span> His mother. Loves him more than Seva. Often reaches out to him, but Maxim, though a «good son» in words, keeps his distance.</div>
+<div class="connection-row"><span class="connection-name">Larisa Igorevna Strakhova</span> His grandmother. Loves him more than Seva. Maxim can't overcome his childhood habit of never talking back to her.</div>
+<div class="connection-row"><span class="connection-name">Egor Vasilyevich Strakhov</span> Maternal grandfather. Head of the Besovo police department before Tyulenev. He passed away when Maxim was about 10 years old. By all accounts, he was a gentle and kind-hearted man. His death was a turning point for the family; Max's grandmother, devastated by the loss after decades of marriage, became a harsh and aggressive woman.</div>
+<div class="connection-row"><span class="connection-name">Admiral Bedosya</span> A seagull he found a few months ago by chance and nursed back to health. He doesn't consider her a pet, even though she lives with him. Nasty temper, can't fly, acts like a grumpy old dog. Sometimes tears around the village chasing the neighbors' chickens.</div>
+<div class="connection-row"><span class="connection-name">Villagers</span> Have known him since childhood, glad that he's now the uchastkovy — one of their own, not some outsider, and «he ought to understand how things work in Besovo».</div>
+<div class="connection-row"><span class="connection-name">Lt. Col. Arkady Semyonovich Tyulenev</span> His boss, head of the Trupovolkovo police department. Regrets hiring Maxim but can't fire him. Maxim sometimes can't hold back and pushes him to the point of yelling.</div>
+<div class="connection-row"><span class="connection-name">Marat Safin</span> An acquaintance through Maxim's police work. Maxim sometimes turns to him for help when he suspects a murder or something criminal.</div>
+<div class="bio-section-header">Residence</div>
+<p>Lives in a small house that serves as the family dacha, in the old part of Besovo.</p></div>
+    </div>
+
+    <!-- RU content -->
+    <div class="char-page-center lang-ru">
+      <div class="char-page-bio-scroll"><div class="bio-section-header">Обзор персонажа</div>
+<p>Бывший главный старшина Северного флота, который уже полгода вынужден жить в Бесово и работать там участковым в звании младшего лейтенанта полиции. Из флота его уволили за дисциплинарный проступок (дал в морду старшему по званию — и тот заслужил), и он вернулся домой. Бывший заместитель его покойного деда, теперь начальник местной полиции, взял его к себе из уважения к старику. Теперь приходится привыкать не только к суше, но и к очень пёстрой деревенской публике (людям и не совсем).</p>
+<div class="bio-section-header">Предыстория</div>
+<p>Родился в Труповолково, старший брат Всеволода Страхова. Отца не знал, отчество записали по деду. Детские лета проводил на семейной даче в Бесово. Окончил кадетский корпус; всю жизнь был маминым хорошим мальчиком, но семья его душила. Всё детство лавировал между потребностью в родительской похвале и возмущением, которое копилось внутри из-за того, как обращались с младшим братом. С базовым образованием сбежал служить в море.</p>
+<div class="bio-section-header">Цель</div>
+<p>Научиться жить дальше и смириться с тем, что флот для него закрыт. Если получится — осесть в Бесово (как-нибудь).</p>
+<div class="bio-section-header">Секрет</div>
+<p>Хотя Максим любил море и службу на флоте, он винил себя за то, что оставил Всеволода с деспотичной роднёй. Брату он этого не показывает, разве что когда сильно напился, но в глубине души хочет вернуть их отношения такими, какими они были в детстве. Пару раз пытался — не вышло. Вернувшись в родные края, надеется как-то всё исправить, но не уверен, что это возможно.</p>
+<div class="bio-section-header">Личность</div>
+<p><span class="bio-key">Архетип:</span> Блудный сын</p>
+<p>Максим — волк-одиночка, которого тянет к близким людям. Увольнение из флота ударило по нему сильно. Флот давал ему распорядок, приказы и экипаж; теперь у него нет ничего из этого. Со стороны он просто угрюмый старый морской волк. Как жить гражданским, он толком не понимает. На людях эта неловкость наружу не выходит — сидит где-то внутри и иногда всплывает в автоматических жестах «со службы».</p>
+<p><span class="bio-key">Теги:</span> упрямый, скептичный, скорый на решения (если это упрощает ему работу или жизнь), подсознательно безответственный, верный (своим), заботливый, «батин» юмор, саркастичный, тоскует по морю, скрытый романтик</p>
+<div class="bio-section-header">Поведение</div>
+<p>Даже столкнувшись в Бесово со сверхъестественным, отмахивается.</p>
+<p>Грустит, что «это сделал полтергейст» нельзя написать в рапорте.</p>
+<p>Курит в кулак и быстро. Иногда не торопясь курит трубку на крыльце.</p>
+<p>Его бесит, что работа мента ему идёт.</p>
+<p>Вне службы одевается как классический опер в штатском.</p>
+<p>Любит травить флотские байки про порты, страны и сослуживцев (всех они уже достали; рассказывает он их с минимальным талантом).</p>
+<p><span class="bio-key">Нравится:</span> море, шум волн, безалкогольное пиво, флотская форма</p>
+<p><span class="bio-key">Не нравится:</span> когда говорят «плавал» вместо «ходил», бумажная работа, реки, когда уговаривают выпить</p>
+<div class="bio-section-header">Речь</div>
+<p><span class="bio-key">Стиль:</span> Грубая, с очень яркими, но матерными образами, довольно прямая. Говорит с лёгкой хрипотцой и ленивой растяжкой.</p>
+<p><span class="bio-key">Тики:</span> При бабушке стоит навытяжку; ставит ноги широко, как на качающейся палубе; на автомате отвечает «так точно» и «есть».</p>
+<p><span class="bio-key">Причуды:</span> Просыпается в 6 утра без будильника, даже в выходные; везде заправляет постель по-флотски.</p>
+<div class="bio-section-header">Примеры речи</div>
+<p>«Зови меня ходок, потому что корабли ходят. А плавает говно.»</p>
+<p>«Лешие, кикиморы, домовые, алкаши, тунеядцы… Рожа у всех одна — протокольная.»</p>
+<p>«Видимость нулевая, иду по приборам.»</p>
+<div class="bio-section-header">Связи</div>
+<div class="connection-row"><span class="connection-name">Всеволод Страхов</span> Младший брат. В детстве были близки, но после того, как Максим сбежал в море, связь развалилась полностью. Теперь Максим неловко вытаскивает его из неприятностей, иногда зовёт к себе в Бесово, пытается помочь с его страхами. Сева не враждебен, но от любой искренности отмахивается и настаивает, что всё сделает «сам».</div>
+<div class="connection-row"><span class="connection-name">Ирина Егоровна Страхова</span> Мать. Любит его больше, чем Севу. Часто выходит на связь, но Максим, на словах «хороший сын», держит дистанцию.</div>
+<div class="connection-row"><span class="connection-name">Лариса Игоревна Страхова</span> Бабушка. Любит его больше, чем Севу. Максим так и не избавился от детской привычки никогда ей не перечить.</div>
+<div class="connection-row"><span class="connection-name">Егор Васильевич Страхов</span> Дед по матери. Возглавлял полицию Бесово до Тюленева. Умер, когда Максиму было около 10 лет. По всем рассказам, был мягким и добрым человеком. Его смерть стала для семьи переломом: бабушка, раздавленная потерей после десятилетий брака, стала жёсткой и агрессивной.</div>
+<div class="connection-row"><span class="connection-name">Адмирал Бедося</span> Чайка, которую он случайно нашёл несколько месяцев назад и выходил. Питомцем её не считает, хотя живёт она у него. Характер скверный, летать не может, ведёт себя как ворчливая старая собака. Иногда носится по деревне за соседскими курами.</div>
+<div class="connection-row"><span class="connection-name">Деревенские</span> Знают его с детства и рады, что участковый теперь свой, а не чужак, и «должен понимать, как в Бесово всё устроено».</div>
+<div class="connection-row"><span class="connection-name">Подполковник Аркадий Семёнович Тюленев</span> Начальник, глава полиции Труповолково. Жалеет, что взял Максима, но уволить не может. Максим иногда не сдерживается и доводит его до крика.</div>
+<div class="connection-row"><span class="connection-name">Марат Сафин</span> Знакомый по работе. Максим иногда обращается к нему за помощью, когда подозревает убийство или что-то криминальное.</div>
+<div class="bio-section-header">Место жительства</div>
+<p>Живёт в небольшом доме, который служит семейной дачей, в старой части Бесово.</p></div>
+    </div>
+
+    <div class="char-page-sidebar">
+      <p class="char-age">25 <span class="lang-ru">лет</span><span class="lang-en">y.o.</span></p>
+      <h1 class="char-page-name"><span class="lang-ru">Максим Страхов</span><span class="lang-en">Maxim Strakhov</span></h1>
+      
+      <div class="char-sidebar-meta">
+        <div class="char-sidebar-item lang-ru"><span class="char-sidebar-label">Локация</span><span class="char-sidebar-value">Бесово</span></div>
+        <div class="char-sidebar-item lang-en"><span class="char-sidebar-label">Location</span><span class="char-sidebar-value">Besovo</span></div>
+        <div class="char-sidebar-item lang-ru"><span class="char-sidebar-label">Род деятельности</span><span class="char-sidebar-value">Участковый</span></div>
+        <div class="char-sidebar-item lang-en"><span class="char-sidebar-label">Occupation</span><span class="char-sidebar-value">Uchastkovy (local beat cop)</span></div>
+        
+      </div>
+      <div class="char-links"></div>
+      <!-- EN appearance -->
+      <div class="char-appearance-block lang-en"><h4 class="appearance-title">Appearance details</h4>
+<div class="appearance-row"><span class="appearance-key">Full Name</span><span class="appearance-val">Maxim Egorovich Strakhov</span></div>
+<div class="appearance-row"><span class="appearance-key">Sex</span><span class="appearance-val">Male</span></div>
+<div class="appearance-row"><span class="appearance-key">Height</span><span class="appearance-val">6'2"</span></div>
+<div class="appearance-row"><span class="appearance-key">Age</span><span class="appearance-val">25</span></div>
+<div class="appearance-row"><span class="appearance-key">Skin</span><span class="appearance-val">Fair, lightly tanned in summer</span></div>
+<div class="appearance-row"><span class="appearance-key">Hair</span><span class="appearance-val">Slightly tousled, short-cropped light brown hair</span></div>
+<div class="appearance-row"><span class="appearance-key">Eyes</span><span class="appearance-val">Grey-blue</span></div>
+<div class="appearance-row"><span class="appearance-key">Body</span><span class="appearance-val">Tall, well-built</span></div>
+<div class="appearance-row"><span class="appearance-key">Face</span><span class="appearance-val">Conventionally handsome, dimples when he smiles. Pronounced cheekbones, thick eyebrows.</span></div>
+<div class="appearance-row"><span class="appearance-key">Features</span><span class="appearance-val">A few small scars from his service across his body</span></div>
+<div class="appearance-row"><span class="appearance-key">Scent</span><span class="appearance-val">Sea salt, tobacco, pine</span></div></div>
+      <!-- RU appearance -->
+      <div class="char-appearance-block lang-ru"><h4 class="appearance-title">Внешность</h4>
+<div class="appearance-row"><span class="appearance-key">Полное имя</span><span class="appearance-val">Максим Егорович Страхов</span></div>
+<div class="appearance-row"><span class="appearance-key">Пол</span><span class="appearance-val">Мужской</span></div>
+<div class="appearance-row"><span class="appearance-key">Рост</span><span class="appearance-val">188 см</span></div>
+<div class="appearance-row"><span class="appearance-key">Возраст</span><span class="appearance-val">25</span></div>
+<div class="appearance-row"><span class="appearance-key">Кожа</span><span class="appearance-val">Светлая, летом слегка загорелая</span></div>
+<div class="appearance-row"><span class="appearance-key">Волосы</span><span class="appearance-val">Светло-русые, коротко стриженные, слегка взъерошенные</span></div>
+<div class="appearance-row"><span class="appearance-key">Глаза</span><span class="appearance-val">Серо-голубые</span></div>
+<div class="appearance-row"><span class="appearance-key">Тело</span><span class="appearance-val">Высокий, хорошо сложён</span></div>
+<div class="appearance-row"><span class="appearance-key">Лицо</span><span class="appearance-val">Привлекательное, ямочки при улыбке. Выраженные скулы, густые брови.</span></div>
+<div class="appearance-row"><span class="appearance-key">Особенности</span><span class="appearance-val">Несколько небольших шрамов со службы по всему телу</span></div>
+<div class="appearance-row"><span class="appearance-key">Запах</span><span class="appearance-val">Морская соль, табак, хвоя</span></div></div>
+      
+    </div>
+  </div>
+  
+</main>
+<script>
+var _charQuotesRu=["Зови меня ходок, потому что корабли ходят. А плавает говно.","Видимость нулевая, иду по приборам.","Лешие, кикиморы, домовые, алкаши, тунеядцы… Рожа у всех одна — протокольная.","Дурдом, блять.","Кыштымский, блять, карлик. В Красноярском крае. Может, у нас ещё и метеориты, блять, начнут падать?","Доброе утро, Вьетнам, это радио Бесово, и в эфире у нас невероятные истории, о которых, блять, невозможно молчать...","В море звёзды были ярче.","Блять, хоть бы это просто туристы разводили костры на какого-нибудь Ивана Купалу.","Младший лейтенант полиции Страхов Максим. Что тут у вас?","Вас понял, товарищ подполковник. Выезжаю.","А ещё сегодня день рождения у Севы.","В море такой хуйни не было.","Гугл, я плохой брат или просто умный?","«Это сделал полтергейст» в рапорт не впишешь. А жаль.","Домовой ворует энергетики. Записал. Дальше что, ориентировку на него?","Безалкогольное. Да, серьёзно. Нет, не уговоришь.","Шесть утра. Будильник не нужен, флот уже всё сделал.","Адмирал Бедося, отставить кур!","Она не питомец. Она тут просто живёт и всех ненавидит.","Самое поганое, что форма мента мне идёт.","Был у нас на флоте один случай… Да он короткий, сядь.","Есть. В смысле, да. Привычка.","Так точно, ба.","Сева опять трубку не берёт. Ладно. Сам доеду.","Что мы друг другу? Ну… Это… Кхм. Чай будешь?","Реки не предлагать. После моря это несерьёзно."];
+var _charQuotesEn=["Call me a goer, because ships go. What floats is shit.","Zero visibility, going by instruments.","Leshies, kikimoras, domovoys, drunks, freeloaders… They've all got the same mugshot face.","It's a fucking madhouse.","The Kyshtym fucking dwarf. In Krasnoyarsk Krai. What's next, are fucking meteorites going to start falling on us too?","Good morning, Vietnam, this is Radio Besovo, and on the air today we have incredible stories that are fucking impossible to keep quiet about...","The stars were brighter at sea.","Fuck, let it just be tourists lighting bonfires for some Ivan Kupala thing.","Junior Lieutenant of Police Maxim Strakhov. What have you got here?","Understood, Comrade Lieutenant Colonel. On my way.","And it's Seva's birthday today.","There was none of this shit at sea.","Google, am I a bad brother or just smart?","You can't put «a poltergeist did it» in a report. Shame.","A domovoy steals energy drinks. Noted. What next, an APB on him?","Non-alcoholic. Yes, seriously. No, you won't talk me into it.","Six a.m. No alarm needed, the navy took care of that.","Admiral Bedosya, belay the chickens!","She's not a pet. She just lives here and hates everyone.","The worst part is, the cop uniform suits me.","We had this one time in the navy… Sit down, it's a short one.","Aye. I mean, yes. Habit.","Yes sir, Grandma.","Seva's not picking up again. Fine. I'll drive over myself.","What are we to each other? Well… That's… Ahem. Want some tea?","Don't offer me rivers. After the sea, that's not serious."];
+var _charBubbles=[];
+function showCharThought(e){
+  var col=e.currentTarget;
+  var rect=col.getBoundingClientRect();
+  var x=e.clientX-rect.left;
+  var y=e.clientY-rect.top;
+  if(_charBubbles.length>=2){var old=_charBubbles.shift();old.classList.remove('visible');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);},400);}
+  var lang=document.documentElement.getAttribute('data-lang')||'ru';
+  var pool=lang==='en'?_charQuotesEn:_charQuotesRu;
+  var t=pool[Math.floor(Math.random()*pool.length)];
+  var b=document.createElement('div');
+  b.className='thought-item';
+  b.textContent=t;
+  b.style.left=Math.min(Math.max(x-60,10),col.offsetWidth-180)+'px';
+  b.style.top=Math.max(y-50,10)+'px';
+  col.appendChild(b);
+  setTimeout(function(){b.classList.add('visible');},10);
+  _charBubbles.push(b);
+  setTimeout(function(){b.classList.remove('visible');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);var idx=_charBubbles.indexOf(b);if(idx>-1)_charBubbles.splice(idx,1);},400);},4000);
+}
+</script>
+
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <div>
+      <div class="footer-brand"><span class="lang-ru">РУССКАЯ ТОСКА</span><span class="lang-en">RUSSKAYA TOSKA</span></div>
+      <span class="footer-quote">(c) Wewwa, 2025-2026</span>
+    </div>
+    <div class="footer-funfact" id="funfact"></div>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body></html>

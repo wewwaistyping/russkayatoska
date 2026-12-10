@@ -22,6 +22,7 @@
       <li><a href="../map.html">Карта</a></li>
       <li><a href="../band.html">Группа</a></li>
       <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Квиз</a></li>
       <li><a href="../author.html">Автор</a></li>
     </ul>
     <ul class="nav-links lang-en">
@@ -31,6 +32,7 @@
       <li><a href="../map.html">Map</a></li>
       <li><a href="../band.html">Band</a></li>
       <li><a href="../au.html">AU</a></li>
+      <li><a href="../quiz.html">Quiz</a></li>
       <li><a href="../author.html">Author</a></li>
     </ul>
     <button class="lang-toggle" id="langToggle">EN</button>
@@ -44,7 +46,7 @@
   </div>
   
   <div class="char-page-layout">
-    <div class="char-page-avatar-col">
+    <div class="char-page-avatar-col" style="position:relative;cursor:pointer;overflow:hidden;" onclick="showCharThought(event)">
       <div class="char-page-avatar"><img src="../images/vika.jpg" alt="Виктория Рябинина"></div>
     </div>
 
@@ -114,6 +116,30 @@
     function lbPrev(){lbIdx=(lbIdx-1+lbPhotos.length)%lbPhotos.length;document.getElementById('lightboxImg').src=lbPhotos[lbIdx];}
     </script>
 </main>
+<script>
+var _charQuotesRu=["Сделай одолжение, начни со Стёпы. Он мне солнце загораживает своей длинной ебучей тушей.","И вообще, заткнитесь, у меня похмелье.","Да вы… блять, сделайте мне нормальную фотку! У меня макияж на жаре течёт, придурки!","Упрекай друга наедине, хвали — публично.","У нормального мужика на голове должен быть берет, а не ирокез или ебаная чёлка.","Найди силы не повторить паттерн. У тебя получится. Вообще всё получится.","Гугл, я алкоголичка или просто русская?","Когда-то вся комната была в холстах. Теперь только клавиши и водка.","Отдай цветы, пока я тебе эту клумбу в глотку не засунула!","Ягуар с водкой. Не морщись, тебе никто не предлагал.","Руки трясутся везде, кроме клавиш. Сама не знаю, как.","Стёпа, ещё раз влезешь мне в сторис — играть будешь без клавиш.","Паш, я всё вижу. Я просто молчу.","Ненавижу мужиков. Тебя пока просто не люблю.","Это мелким. Руки убрал.","Не привязывайся, Вика. Не привязывайся. Ну вот, блять.","Плат, Ахматова. Да, я умею читать, не делай такое лицо.","Ногти я доделаю, даже если мир рухнет. Особенно если рухнет.","Сложись всё иначе, я бы сейчас рассказывала тебе про консилеры.","Эсме и Карлайл в кадре. Всё, не мешай мне визжать.","Сыграю. Пьяная тоже сыграю. Тебе проверить или послушать?","Дари плюш. Цветы тоже можно. Советы оставь себе.","Зомби? Пусть подходят. У меня как раз настроение.","Шиповник видел? Вот и не лезь голыми руками.","Розовое мне идёт. Особенно к синякам под глазами."];
+var _charQuotesEn=["Do me a favor, start with Styopa. His long fucking carcass is blocking my sun.","And shut up, all of you. I'm hungover.","For fuck's sake, just take one decent photo of me! My makeup is melting in this heat, you morons!","Scold a friend in private, praise them in public.","A proper man wears a beret on his head, not a mohawk or a fucking fringe.","Find the strength not to repeat the pattern. You'll manage. You'll manage all of it.","Google, am I an alcoholic or just Russian?","The whole room used to be full of canvases. Now it's just keys and vodka.","Give the flowers back before I shove that whole flowerbed down your throat!","Jaguar with vodka. Don't make that face, nobody offered you any.","My hands shake everywhere except on the keys. No idea how.","Styopa, photobomb my story one more time and you're playing without keys.","Pasha, I see everything. I'm just keeping quiet.","I hate men. You I just don't like. Yet.","That's for the little ones. Hands off.","Don't get attached, Vika. Don't get attached. Well, fuck.","Plath, Akhmatova. Yes, I can read, wipe that look off your face.","I'm finishing my nails even if the world ends. Especially if it ends.","If things had gone differently, I'd be telling you about concealers right now.","Esme and Carlisle are on screen. That's it, let me squeal.","I'll play. Drunk, I'll still play. You want to test me or listen?","Bring plushies. Flowers are fine too. Keep the advice.","Zombies? Let them come. I'm just in the mood.","Seen a rosehip bush? Then don't reach in bare-handed.","Pink suits me. Especially with the dark circles."];
+var _charBubbles=[];
+function showCharThought(e){
+  var col=e.currentTarget;
+  var rect=col.getBoundingClientRect();
+  var x=e.clientX-rect.left;
+  var y=e.clientY-rect.top;
+  if(_charBubbles.length>=2){var old=_charBubbles.shift();old.classList.remove('visible');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old);},400);}
+  var lang=document.documentElement.getAttribute('data-lang')||'ru';
+  var pool=lang==='en'?_charQuotesEn:_charQuotesRu;
+  var t=pool[Math.floor(Math.random()*pool.length)];
+  var b=document.createElement('div');
+  b.className='thought-item';
+  b.textContent=t;
+  b.style.left=Math.min(Math.max(x-60,10),col.offsetWidth-180)+'px';
+  b.style.top=Math.max(y-50,10)+'px';
+  col.appendChild(b);
+  setTimeout(function(){b.classList.add('visible');},10);
+  _charBubbles.push(b);
+  setTimeout(function(){b.classList.remove('visible');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);var idx=_charBubbles.indexOf(b);if(idx>-1)_charBubbles.splice(idx,1);},400);},4000);
+}
+</script>
 
 
 <footer class="footer">

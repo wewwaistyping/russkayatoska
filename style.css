@@ -1901,3 +1901,12 @@ body::before {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ═══ МЕНЮ НА ПЛАНШЕТНОЙ ШИРИНЕ ═══
+   С пунктом "Квиз" в меню 8 ссылок: между 769 и 1024px они не помещались в строку. */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav { padding: 14px 14px; }
+    .nav-logo { font-size: 12px; letter-spacing: 1.5px; white-space: nowrap; margin-right: 12px; }
+    .nav-right { gap: 10px; }
+    .nav-links { gap: 11px; font-size: 10px; letter-spacing: 1px; }
+}
