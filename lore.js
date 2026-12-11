@@ -87,6 +87,21 @@
     function screen(html) {
         root.innerHTML = '<div class="qz-screen">' + html + '</div>';
         shownAt = Date.now();
+        tapAt = lastTap;
+    }
+
+    // нажатие в то же место сразу после смены экрана не считается. На телефоне под пальцем, которым жали "Дальше"
+    // или прошлый ответ, оказывается вариант следующего вопроса: второй тап выбирал его сам
+    var lastTap = null, tapAt = null;
+    document.addEventListener('click', function (e) { if (e.clientX || e.clientY) lastTap = { x: e.clientX, y: e.clientY }; }, true);
+    function sameSpot(e) {
+        return !!tapAt && !!e && !!(e.clientX || e.clientY) && Date.now() - shownAt < 900 &&
+            Math.abs(e.clientX - tapAt.x) < 56 && Math.abs(e.clientY - tapAt.y) < 56;
+    }
+    // страницу перезагрузили (телефон выгрузил вкладку, потянули вниз, обновили): тогда открываемся там, где стояли
+    function reloaded() {
+        try { var n = performance.getEntriesByType('navigation')[0]; return !!n && (n.type === 'reload' || n.type === 'back_forward'); }
+        catch (e) { return false; }
     }
 
     // ─── старт ───
@@ -175,7 +190,7 @@
         );
         document.getElementById('lrOpts').addEventListener('click', function (e) {
             var b = e.target.closest('.lr-opt');
-            if (b) answer(+b.getAttribute('data-n'));
+            if (b && !sameSpot(e)) answer(+b.getAttribute('data-n'));
         });
         window.scrollTo(0, 0);
     }
@@ -210,6 +225,7 @@
             '<div class="qz-reveal">' +
               '<p class="qz-verdict ' + (ok ? 'is-ok' : 'is-no') + '">' + (ok ? L('Верно') : L('Мимо')) + '</p>' +
               (q.reveal ? '<p class="qz-proof">' + esc(q.reveal) + '</p>' : '') +
+              (q.who ? '<p class="lr-who">' + esc(q.who) + '</p>' : '') +
             '</div>' +
             '<div class="qz-next"><button class="qz-btn" id="lrNext">' + (last ? L('Итог') : L('Дальше')) + ICON.next + '</button></div>';
         var next = document.getElementById('lrNext');
@@ -422,5 +438,12 @@
         if (!done(id) && e.key >= '1' && e.key <= '4') { e.preventDefault(); answer(+e.key - 1); }
     });
 
-    showStart();
+    // страница перезагрузилась посреди захода: открываемся на том же вопросе, а не на старте
+    var back = reloaded() ? load() : null;
+    if (back && back.ids.some(function (id) { return back.picks[id] === undefined; })) {
+        run = back;
+        if (!(run.i >= 0 && run.i < run.ids.length)) run.i = 0;
+        showQuestion();
+        if (done(run.ids[run.i])) paint(false);
+    } else showStart();
 })();

@@ -16,6 +16,40 @@
     };
     var game = null, step = null, locked = false, shot = null;
 
+    // прохождение на ходу лежит в памяти браузера: если страница перезагрузилась посреди теста, оно не пропадает.
+    // Порядок вопросов получается из зерна, поэтому хватает зерна и списка ответов: они проигрываются заново
+    var RUN = 'rt-who-run', FRESH = 12 * 3600 * 1000, seed = 0, given = [];
+    function prng(a) {
+        return function () {
+            a |= 0; a = a + 0x6D2B79F5 | 0;
+            var t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+    function keepRun() { try { localStorage.setItem(RUN, JSON.stringify({ n: D.questions.length, seed: seed, ks: given, t: Date.now() })); } catch (e) {} }
+    function dropRun() { try { localStorage.removeItem(RUN); } catch (e) {} }
+    function savedRun() {
+        try {
+            var s = JSON.parse(localStorage.getItem(RUN));
+            if (!s || s.n !== D.questions.length || !Array.isArray(s.ks) || !s.ks.length || !(Date.now() - s.t < FRESH)) return null;
+            var g = E.create(D, prng(s.seed));
+            for (var i = 0; i < s.ks.length; i++) {
+                var st = g.next();
+                if (!st || st.chars.indexOf(s.ks[i]) < 0) return null;
+                g.pick(s.ks[i]);
+            }
+            if (!g.next()) return null;   // всё отвечено: это уже результат, он лежит отдельно
+            return { game: g, seed: s.seed, ks: s.ks.slice() };
+        } catch (e) { return null; }
+    }
+    function resume(r) {
+        game = r.game; seed = r.seed; given = r.ks;
+        if (shot) { try { URL.revokeObjectURL(shot.url); } catch (e) {} }
+        shot = null;
+        nextStep();
+    }
+
     // язык: как у сайта (quiz-lang.js). L(строка) – английский вариант, если он есть и выбран английский
     var LG = window.RT_LANG || { get: function () { return 'ru'; }, on: function () {}, add: function () {}, t: function (s) { return s; } };
     var L = LG.t;
@@ -70,13 +104,28 @@
     function screen(html) {
         root.innerHTML = '<div class="qz-screen">' + html + '</div>';
         shownAt = Date.now();
+        tapAt = lastTap;
+    }
+
+    // нажатие в то же место сразу после смены экрана не считается. На телефоне под пальцем, которым жали "Дальше"
+    // или прошлый ответ, оказывается вариант следующего вопроса: второй тап выбирал его сам
+    var lastTap = null, tapAt = null;
+    document.addEventListener('click', function (e) { if (e.clientX || e.clientY) lastTap = { x: e.clientX, y: e.clientY }; }, true);
+    function sameSpot(e) {
+        return !!tapAt && !!e && !!(e.clientX || e.clientY) && Date.now() - shownAt < 900 &&
+            Math.abs(e.clientX - tapAt.x) < 56 && Math.abs(e.clientY - tapAt.y) < 56;
+    }
+    // страницу перезагрузили (телефон выгрузил вкладку, потянули вниз, обновили): тогда открываемся там, где стояли
+    function reloaded() {
+        try { var n = performance.getEntriesByType('navigation')[0]; return !!n && (n.type === 'reload' || n.type === 'back_forward'); }
+        catch (e) { return false; }
     }
 
     // ─── старт ───
     function showStart() {
         game = null; step = null;
         view = showStart;
-        var old = kept();
+        var old = kept(), cur = savedRun();
         var strip = Object.keys(D.cast).map(function (k) {
             return '<img src="' + esc(D.cast[k].img) + '" alt="" width="84" height="104" loading="eager">';
         }).join('');
@@ -84,7 +133,10 @@
             '<div class="qz-start">' +
               '<h1 class="page-title"><span>' + (en() ? 'Who are you <span>in Russkaya Toska</span>' : 'Кто ты <span>из русской тоски</span>') + '</span></h1>' +
               '<div class="qz-cast" aria-hidden="true">' + strip + '</div>' +
-              (old
+              (cur
+                ? '<div class="qz-go"><button class="qz-btn" id="whResume">' + (en() ? 'Continue from #' + two(cur.ks.length + 1) : 'Продолжить с ' + two(cur.ks.length + 1) + '-го') + ICON.next + '</button>' +
+                  '<button class="qz-link" id="whGo">' + L('Пройти заново') + '</button></div>'
+                : old
                 ? '<div class="qz-go"><button class="qz-btn" id="whLast">' + L('Мой результат: ') + esc(D.cast[old.res.winner].name) + ICON.next + '</button>' +
                   '<button class="qz-link" id="whGo">' + L('Пройти заново') + '</button></div>'
                 : '<button class="qz-btn" id="whGo">' + L('Начать') + ICON.next + '</button>') +
@@ -92,11 +144,15 @@
             '</div>'
         );
         document.getElementById('whGo').addEventListener('click', start);
-        if (old) document.getElementById('whLast').addEventListener('click', function () { showResult(old); });
+        if (cur) document.getElementById('whResume').addEventListener('click', function () { resume(cur); });
+        else if (old) document.getElementById('whLast').addEventListener('click', function () { showResult(old); });
     }
 
     function start() {
-        game = E.create(D);
+        seed = (Math.random() * 4294967296) >>> 0;
+        given = [];
+        dropRun();
+        game = E.create(D, prng(seed));
         if (shot) { try { URL.revokeObjectURL(shot.url); } catch (e) {} }
         shot = null;
         nextStep();
@@ -129,7 +185,7 @@
         );
         document.getElementById('whOpts').addEventListener('click', function (e) {
             var b = e.target.closest('.wh-opt');
-            if (b) choose(b.getAttribute('data-k'));
+            if (b && !sameSpot(e)) choose(b.getAttribute('data-k'));
         });
         window.scrollTo(0, 0);
     }
@@ -144,6 +200,8 @@
             if (b.getAttribute('data-k') === k) b.classList.add('is-picked');
         });
         game.pick(k);
+        given.push(k);
+        keepRun();
         setTimeout(nextStep, 340);
     }
 
@@ -152,7 +210,7 @@
     function showResult(old) {
         if (old) { game = { done: true }; step = null; }
         var res = old ? old.res : game.result(), picks = old ? old.picks : game.picks();
-        if (!old) keep(res, picks);
+        if (!old) { keep(res, picks); dropRun(); }
         lastShown = { res: res, picks: picks };
         view = function () { showResult(lastShown); };
         var me = res.winner, c = D.cast[me];
@@ -404,8 +462,8 @@
         }
     });
 
-    function screenStart() { showStart(); }
-    screenStart();
+    var back = reloaded() ? savedRun() : null;
+    if (back) resume(back); else showStart();
 
     // для проверки на localhost: who.html?show=anton сразу открывает результат
     var m = /[?&]show=(\w+)/.exec(location.search);

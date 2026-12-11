@@ -18,13 +18,44 @@
     function remember() { try { localStorage.setItem(KEY, JSON.stringify(memo)); } catch (e) {} }
     var round = null;   // { items: [{q, options, picked}], i }
 
+    // раунд на ходу (memo.cur) лежит там же: если страница перезагрузилась посреди раунда, он не пропадает
+    var FRESH = 12 * 3600 * 1000;
+    function findQ(id) {
+        for (var j = 0; j < D.questions.length; j++) if (D.questions[j].id === id) return D.questions[j];
+        return null;
+    }
+    function keepRound() {
+        memo.cur = { t: Date.now(), i: round.i, items: round.items.map(function (it) { return { id: it.q.id, o: it.options, p: it.picked }; }) };
+        remember();
+    }
+    function savedRound() {
+        var c = memo.cur;
+        if (!c || !Array.isArray(c.items) || !c.items.length || !(Date.now() - c.t < FRESH)) return null;
+        var items = [];
+        for (var i = 0; i < c.items.length; i++) {
+            var x = c.items[i], qq = findQ(x.id);
+            // вопросы могли поменяться с прошлого раза: такой раунд не продолжаем
+            if (!qq || !Array.isArray(x.o) || x.o.indexOf(qq.a) < 0 || (x.p && x.o.indexOf(x.p) < 0)) return null;
+            for (var j = 0; j < x.o.length; j++) if (!D.cast[x.o[j]]) return null;
+            items.push({ q: qq, options: x.o, picked: x.p || null });
+        }
+        var at = c.i | 0;
+        if (at < 0 || at >= items.length) return null;
+        return { i: at, items: items };
+    }
+    function resume(r) {
+        round = r;
+        showQuestion();
+        if (round.items[round.i].picked) paint(false);
+    }
+
     // язык: как у сайта (quiz-lang.js). L(строка) – английский вариант, если он есть и выбран английский
     var LG = window.RT_LANG || { get: function () { return 'ru'; }, on: function () {}, add: function () {}, t: function (s) { return s; } };
     var L = LG.t;
     function en() { return LG.get() === 'en'; }
     LG.add({
         'чья тачка, чей аркан, чей запрос в гугл': 'whose ride, whose tarot card, whose Google search',
-        'Начать': 'Start', 'Прошлый раунд: ': 'Last round: ', ' из ': ' of ',
+        'Начать': 'Start', 'Начать заново': 'Start over', 'Прошлый раунд: ': 'Last round: ', ' из ': ' of ',
         'Верно, это ': "Correct, it's ", 'Мимо. Это ': "Miss. It's ", 'Итог': 'Result', 'Дальше': 'Next',
         'Ещё раунд': 'Another round', 'К персонажам': 'To characters'
     });
@@ -105,6 +136,7 @@
                 return { q: q, options: shuffle([q.a].concat(must, rest).slice(0, 4)), picked: null };
             })
         };
+        keepRound();
         showQuestion();
     }
 
@@ -112,12 +144,27 @@
     function screen(html) {
         root.innerHTML = '<div class="qz-screen">' + html + '</div>';
         shownAt = Date.now();
+        tapAt = lastTap;
+    }
+
+    // нажатие в то же место сразу после смены экрана не считается. На телефоне под пальцем, которым жали "Дальше"
+    // или прошлый ответ, оказывается вариант следующего вопроса: второй тап выбирал его сам
+    var lastTap = null, tapAt = null;
+    document.addEventListener('click', function (e) { if (e.clientX || e.clientY) lastTap = { x: e.clientX, y: e.clientY }; }, true);
+    function sameSpot(e) {
+        return !!tapAt && !!e && !!(e.clientX || e.clientY) && Date.now() - shownAt < 900 &&
+            Math.abs(e.clientX - tapAt.x) < 56 && Math.abs(e.clientY - tapAt.y) < 56;
+    }
+    // страницу перезагрузили (телефон выгрузил вкладку, потянули вниз, обновили): тогда открываемся там, где стояли
+    function reloaded() {
+        try { var n = performance.getEntriesByType('navigation')[0]; return !!n && (n.type === 'reload' || n.type === 'back_forward'); }
+        catch (e) { return false; }
     }
 
     // ─── старт ───
     function showStart() {
         view = showStart;
-        var old = lastRound();
+        var old = lastRound(), cur = savedRound();
         var strip = Object.keys(D.cast).map(function (k) {
             return '<img src="' + esc(D.cast[k].img) + '" alt="" width="84" height="104" loading="eager">';
         }).join('');
@@ -126,7 +173,10 @@
               '<h1 class="page-title"><span>' + (en() ? 'Guess <span>whose</span>' : 'Угадай, <span>чьё</span>') + '</span></h1>' +
               '<p class="page-subtitle">' + L('чья тачка, чей аркан, чей запрос в гугл') + '</p>' +
               '<div class="qz-cast" aria-hidden="true">' + strip + '</div>' +
-              (old
+              (cur
+                ? '<div class="qz-go"><button class="qz-btn" id="qzResume">' + (en() ? 'Continue from #' + two(cur.i + 1) : 'Продолжить с ' + two(cur.i + 1) + '-го') + ICON.next + '</button>' +
+                  '<button class="qz-link" id="qzGo">' + L('Начать заново') + '</button></div>'
+                : old
                 ? '<div class="qz-go"><button class="qz-btn" id="qzGo">' + L('Начать') + ICON.next + '</button>' +
                   '<button class="qz-link" id="qzLast">' + L('Прошлый раунд: ') + old.filter(function (it) { return it.picked === it.q.a; }).length + L(' из ') + old.length + '</button></div>'
                 : '<button class="qz-btn" id="qzGo">' + L('Начать') + ICON.next + '</button>') +
@@ -134,7 +184,8 @@
             '</div>'
         );
         document.getElementById('qzGo').addEventListener('click', newRound);
-        if (old) document.getElementById('qzLast').addEventListener('click', function () {
+        if (cur) document.getElementById('qzResume').addEventListener('click', function () { resume(cur); });
+        else if (old) document.getElementById('qzLast').addEventListener('click', function () {
             round = { i: old.length - 1, items: old };
             showEnd();
         });
@@ -174,7 +225,7 @@
         );
         document.getElementById('qzOpts').addEventListener('click', function (e) {
             var b = e.target.closest('.qz-opt');
-            if (b) answer(b.getAttribute('data-k'));
+            if (b && !sameSpot(e)) answer(b.getAttribute('data-k'));
         });
         window.scrollTo(0, 0);
     }
@@ -184,6 +235,7 @@
         var it = round.items[round.i];
         if (it.picked) return;
         it.picked = k;
+        keepRound();
         paint(true);
     }
 
@@ -221,7 +273,7 @@
     }
 
     function advance() {
-        if (round.i < round.items.length - 1) { round.i++; showQuestion(); }
+        if (round.i < round.items.length - 1) { round.i++; keepRound(); showQuestion(); }
         else showEnd();
     }
 
@@ -253,6 +305,7 @@
         );
         document.getElementById('qzAgain').addEventListener('click', newRound);
         round.done = true;
+        delete memo.cur;
         memo.last10 = round.items.map(function (it) { return { id: it.q.id, o: it.options, p: it.picked }; });
         remember();
         window.scrollTo(0, 0);
@@ -271,5 +324,6 @@
     // портреты грузим заранее, чтобы варианты не моргали
     Object.keys(D.cast).forEach(function (k) { var im = new Image(); im.src = D.cast[k].img; });
 
-    showStart();
+    var back = reloaded() ? savedRound() : null;
+    if (back) resume(back); else showStart();
 })();

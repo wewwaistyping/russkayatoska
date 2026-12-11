@@ -9,6 +9,9 @@
     min-height: calc(100dvh - 80px);
 }
 .qz button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+/* телефон: свайп вниз у верха страницы не перезагружает её посреди теста, двойной тап не зумит */
+html, body { overscroll-behavior-y: contain; }
+.qz button, .qz a { touch-action: manipulation; }
 .qz :focus-visible { outline: 2px solid var(--acid-green); outline-offset: 3px; }
 .qz-icon { width: 1em; height: 1em; flex: none; }
 
