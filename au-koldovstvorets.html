@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Bad+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="koldovstvorets/intro.css?v=8">
+<link rel="stylesheet" href="koldovstvorets/intro.css?v=9">
 <script>try{if(localStorage.getItem('kold-intro-seen')!=='1')document.documentElement.classList.add('ki-pending')}catch(e){}</script>
 <style>
 /* Колдовстворец – AU для РУССКОЙ ТОСКИ. Путеводный клубочек катится вниз и разматывает нитку от раздела к разделу. */
@@ -30,7 +30,7 @@ button { font: inherit; }
 
 /* первый экран */
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; padding: 90px 20px 70px; }
-.hero .bg { position: absolute; inset: 0; z-index: -3; background: url(koldovstvorets/images/vibe/terem.jpg) center 30% / cover; filter: grayscale(.4) brightness(.5) sepia(.2) hue-rotate(200deg) saturate(1.6); }
+.hero .bg { position: absolute; inset: 0; z-index: -3; background: url(koldovstvorets/images/vibe/terem.webp) center 30% / cover; filter: grayscale(.4) brightness(.5) sepia(.2) hue-rotate(200deg) saturate(1.6); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 45% at 50% 105%, rgba(243,154,60,.5), transparent 70%), linear-gradient(180deg, rgba(11,12,38,.6), rgba(20,21,65,.35) 40%, var(--n1) 98%); }
 .moon { position: absolute; top: 9%; right: 12%; width: clamp(80px, 9vw, 130px); z-index: -1; filter: drop-shadow(0 0 40px rgba(220,210,255,.45)); }
 .fern { width: clamp(200px, 26vw, 320px); margin: 0 auto -10px; overflow: visible; }
@@ -160,6 +160,16 @@ dialog::backdrop { background: rgba(8,8,26,.85); backdrop-filter: blur(4px); }
   .dl { grid-template-columns: 1fr; } .dl .ph img { max-height: 46svh; }
 }
 @media (prefers-reduced-motion: reduce) { .flies, .fern .rays, .fern .bloom, .wr { animation: none !important; } .flies { display: none; } html { scroll-behavior: auto; } }
+/* движется только то, что на экране (класс off ставит скрипт ниже) */
+html.ki-pending .flies i, html.ki-pending .fern, html.ki-pending .fern *, .fern.off *, .wr.off, .wr.off * { animation-play-state: paused !important; }
+/* телефон: цветок дышит целиком, лучи, искры и огоньки венков стоят – их перерисовка грела процессор */
+@media (max-width: 860px) {
+  .fern .rays, .fern .bloom, .fern .tw, .wr, .wr .ring .fl { animation: none; }
+  .fern .tw { opacity: .7; }
+  .fern { animation: breathe 4.5s ease-in-out infinite alternate; }
+  .fern.off { animation-play-state: paused; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .fern { animation: none; } }
 /* интро: письмо, ролик, музыка (intro.css / intro.js) */
 html.ki-pending .snav, html.ki-pending .hero, html.ki-pending .path, html.ki-pending .end, html.ki-pending .flies { visibility: hidden; }
 
@@ -204,7 +214,7 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
 </head>
 <body>
 <nav class="snav" id="snav"><a class="sn-logo" href="index.html"><span class="lang-ru">РУССКАЯ ТОСКА</span><span class="lang-en">RUSSKAYA TOSKA</span></a><a class="sn-back" href="au.html"><span class="lang-ru">&larr; Все AU</span><span class="lang-en">&larr; All AU</span></a><button class="sn-lang" id="langToggle" type="button" aria-label="Language / Язык">EN</button></nav>
-<div class="bgs" id="bgs" aria-hidden="true"><i data-bg="rails" style="background-image:url(koldovstvorets/images/vibe/rails.jpg)"></i><i data-bg="train" style="background-image:url(koldovstvorets/images/vibe/train.jpg)"></i><i data-bg="terem" style="background-image:url(koldovstvorets/images/vibe/terem.jpg)"></i><i class="mal" data-bg="trapeznaya" style="background-image:url(koldovstvorets/images/vibe/bg-trapeznaya.webp)"></i><i class="mal" data-bg="podzemelye" style="background-image:url(koldovstvorets/images/vibe/bg-podzemelye.webp)"></i><i class="mal" data-bg="zal" style="background-image:url(koldovstvorets/images/vibe/bg-zal.webp)"></i></div>
+<div class="bgs" id="bgs" aria-hidden="true"><i data-bg="rails" data-src="koldovstvorets/images/vibe/rails.webp"></i><i data-bg="train" data-src="koldovstvorets/images/vibe/train.webp"></i><i data-bg="terem" data-src="koldovstvorets/images/vibe/terem.webp"></i><i class="mal" data-bg="trapeznaya" data-src="koldovstvorets/images/vibe/bg-trapeznaya.webp"></i><i class="mal" data-bg="podzemelye" data-src="koldovstvorets/images/vibe/bg-podzemelye.webp"></i><i class="mal" data-bg="zal" data-src="koldovstvorets/images/vibe/bg-zal.webp"></i></div>
 <div class="flies" id="flies" aria-hidden="true"></div>
 
 <header class="hero">
@@ -314,7 +324,7 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
   /* ---------- светлячки ---------- */
   if (!reduce) {
     var fl = document.getElementById('flies');
-    for (var i = 0; i < 28; i++) {
+    for (var i = 0, fn = innerWidth <= 860 ? 14 : 28; i < fn; i++) {
       var f = document.createElement('i');
       f.style.left = (Math.random() * 100) + '%'; f.style.top = (Math.random() * 100) + '%';
       f.style.setProperty('--x', (Math.random() * 120 - 60) + 'px'); f.style.setProperty('--y', (Math.random() * 120 - 60) + 'px');
@@ -460,7 +470,7 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
     [B('Алконост', 'Alkonost'), B('гранат · декан Марья-искусница', 'garnet · dean Marya the Craftswoman'), 'em-alkonost', B('Видеть светлое, делать руками.', 'Seeing the bright side, making with your hands.'), 'rgba(220,70,90,.55)'],
     [B('Стратим', 'Stratim'), B('малахит · декан Илья Муромец', 'malachite · dean Ilya Muromets'), 'em-stratim', B('Держать и защищать своих.', 'Holding on and protecting your own.'), 'rgba(47,184,127,.55)']];
   document.getElementById('wreaths').innerHTML = H.map(function (h, i) {
-    return '<div class="wr"><div class="ring">' + wreath(i) + '<div class="em" style="--g:' + h[4] + '"><img src="koldovstvorets/images/vibe/' + h[2] + '.jpg" alt=""></div></div><b>' + h[0] + '</b><span>' + h[1] + '</span><p>' + h[3] + '</p></div>';
+    return '<div class="wr"><div class="ring">' + wreath(i) + '<div class="em" style="--g:' + h[4] + '"><img src="koldovstvorets/images/vibe/' + h[2] + '.webp" loading="lazy" alt=""></div></div><b>' + h[0] + '</b><span>' + h[1] + '</span><p>' + h[3] + '</p></div>';
   }).join('');
 
   /* ---------- люди ---------- */
@@ -542,6 +552,25 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
     }, 30);
   }
 
+  // ссылка с #имя (со страниц персонажей) сразу открывает карточку ученика; при первом заходе ждёт конца заставки
+  function openHash() {
+    var n = location.hash.slice(1), i = -1; if (!/^[a-z]+$/.test(n)) return;
+    S.forEach(function (p, j) { if (p.img && p.img.indexOf('/s/' + n + '-sm.') > -1) i = j; });
+    if (i < 0) return;
+    var f = document.querySelector('#chips button[data-f="' + (S[i].ext ? 'ext' : 'all') + '"]'); if (f) f.click();
+    var c = sEl.querySelector('.pc[data-i="' + i + '"]');
+    if (c.hidden) document.getElementById('sMore').click();
+    if (!c.classList.contains('on')) openPanel(c);
+    setTimeout(function () { scrollTo({ top: c.getBoundingClientRect().top + scrollY - 76, behavior: 'instant' }); }, 80);
+  }
+  addEventListener('hashchange', openHash);
+  addEventListener('DOMContentLoaded', function () {
+    var h = document.documentElement;
+    if (!h.classList.contains('ki-pending')) { openHash(); return; }
+    var mo = new MutationObserver(function () { if (!h.classList.contains('ki-pending')) { mo.disconnect(); openHash(); } });
+    mo.observe(h, { attributes: true, attributeFilter: ['class'] });
+  });
+
   var dlg = document.getElementById('dlg'), lbItems = [], lbName = '';
   function slug(n) { return n.replace(/[^\wа-яё -]+/gi, '').trim().replace(/\s+/g, '-'); }
   function lbShow(k) {
@@ -614,14 +643,23 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
     addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 60); }, { passive: true });
   })();
 
+  /* ---------- вне экрана ничего не крутится ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); }, { rootMargin: '60px' });
+    document.querySelectorAll('.fern, .wr').forEach(function (e) { io.observe(e); });
+  }
+
   /* ---------- картины на заднем плане ---------- */
   (function () {
     var layers = {}; document.querySelectorAll('#bgs i').forEach(function (l) { layers[l.dataset.bg] = l; });
     var secs = [].slice.call(document.querySelectorAll('section[data-bg]')), cur = null;
+    // картина грузится, когда до неё доходит дело: своя и следующая
+    function load(i) { var sec = secs[i], l = sec && layers[sec.dataset.bg]; if (l && l.dataset.src) { l.style.backgroundImage = 'url(' + l.dataset.src + ')'; delete l.dataset.src; } }
+    addEventListener('load', function () { load(0); });
     function pick() {
-      var mid = innerHeight * .5, hit = null;
-      secs.forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < mid && r.bottom > mid * .4) hit = sec.dataset.bg; });
-      if (hit === cur) return; cur = hit;
+      var mid = innerHeight * .5, hit = null, at = -1;
+      secs.forEach(function (sec, i) { var r = sec.getBoundingClientRect(); if (r.top < mid && r.bottom > mid * .4) { hit = sec.dataset.bg; at = i; } });
+      if (hit === cur) return; cur = hit; if (at > -1) { load(at); load(at + 1); }
       Object.keys(layers).forEach(function (k) { layers[k].classList.toggle('on', k === hit); });
     }
     var raf2 = 0;
@@ -692,6 +730,6 @@ html[data-lang="en"] .lang-ru, html:not([data-lang="en"]) .lang-en { display: no
   layout();
 })();
 </script>
-<script src="koldovstvorets/intro.js?v=8"></script>
+<script src="koldovstvorets/intro.js?v=9"></script>
 </body>
 </html>

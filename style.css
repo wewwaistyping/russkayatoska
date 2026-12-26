@@ -84,7 +84,8 @@ body::before {
     50% { transform: translate(5%,2%); }
     75% { transform: translate(-2%,5%); }
 }
-@keyframes vhsTrack { 0% { top: -10px; } 100% { top: 100vh; } }
+/* двигается через transform: через top браузер пересчитывал всю страницу каждый кадр */
+@keyframes vhsTrack { 0% { transform: translateY(-10px); } 100% { transform: translateY(100vh); } }
 
 /* ═══ NAVIGATION ═══ */
 .nav {
@@ -1910,3 +1911,11 @@ body::before {
     .nav-right { gap: 10px; }
     .nav-links { gap: 11px; font-size: 10px; letter-spacing: 1px; }
 }
+
+/* ═══ В аушках: ссылки в конце био ═══ */
+.au-row { display: flex; gap: 6px; }
+.au-link { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.au-link span { font-size: 13px; color: var(--gray-light); }
+.au-bot { display: flex; align-items: center; font-family: var(--font-heading); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-light); }
+.au-char-card, .au-staff-item { scroll-margin-top: 80px; }
+.au-char-card:target, .au-staff-item:target { outline: 1px solid var(--acid-pink); outline-offset: 4px; }

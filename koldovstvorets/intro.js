@@ -500,7 +500,7 @@
       '<div class="ki-wordmark">КОЛДОВСТВОРЕЦ</div>' +
       '<button type="button" class="ki-btn ki-pulse ki-start">' + ru('Вскрыть письмо', 'Open the letter') + '</button>' +
       '<div class="ki-note">' + ru('со звуком · тихо, 20%', 'with sound · quiet, 20%') + '</div></div>' +
-      '<div class="ki-film"><video muted loop playsinline preload="metadata" poster="koldovstvorets/video/intro-trailer.jpg" aria-label="Колдовстворец / Koldovstoretz"><source src="koldovstvorets/video/intro-trailer.mp4" type="video/mp4"></video></div>' +
+      '<div class="ki-film"><video muted loop playsinline preload="metadata" poster="koldovstvorets/video/intro-trailer.jpg" aria-label="Колдовстворец / Koldovstoretz"><source src="koldovstvorets/video/intro-trailer' + (innerWidth / innerHeight <= .75 ? '-m' : '') + '.mp4" type="video/mp4"></video></div>' +
       '<button type="button" class="ki-tap">' + ru('Нажми, чтобы продолжить', 'Click to continue') + '</button>' +
       '<div class="ki-sheet-wrap"><div class="ki-read"><div class="ki-sheet">' + sheetHtml() + '</div>' + '</div>' +
       '<button type="button" class="ki-btn ki-enter">' + ru('Войти в школу', 'Enter the school') + '</button></div>' +

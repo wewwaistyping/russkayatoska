@@ -167,3 +167,14 @@ function updateCounter() {
     const el = document.getElementById('carouselCurrent');
     if (el) el.textContent = currentSlide + 1;
 }
+
+// Ссылка на конкретного человека (страница#имя): когда догрузились шрифты и картинки, страница съезжает – возвращаем к нему, если читатель сам ещё не листал
+(function () {
+    if (!/^#[a-z]+$/.test(location.hash)) return;
+    var sam = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, function () { sam = true; }, { passive: true, once: true }); });
+    function k() { var e = document.getElementById(location.hash.slice(1)); if (e && !sam) e.scrollIntoView({ block: 'start', inline: 'start', behavior: 'instant' }); }
+    addEventListener('load', function () { k(); setTimeout(k, 600); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(k);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', k);
+})();
